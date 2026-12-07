@@ -176,7 +176,7 @@
 			files = (
 				300000000000000000000001 /* NectarLinkIOSApp.swift in Sources */,
 				300000000000000000000002 /* Models.swift in Sources */,
-				300000000000000000003 /* BonjourDiscovery.swift in Sources */,
+				300000000000000000000003 /* BonjourDiscovery.swift in Sources */,
 				300000000000000000000004 /* PCClient.swift in Sources */,
 				300000000000000000000005 /* PhotoBackup.swift in Sources */,
 				300000000000000000000006 /* ClipboardStore.swift in Sources */,

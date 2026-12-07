@@ -41,7 +41,7 @@ final class RespaldoFotos: ObservableObject {
 
     /// Cuenta cuántas fotos y videos del carrete faltan por respaldar.
     func contarPendientes() {
-        let recursos = PHAsset.fetchAssets(with: .any, options: nil)
+        let recursos = PHAsset.fetchAssets(with: nil)
         var pendientes = 0
         let respaldados = identificadoresRespaldados
         recursos.enumerateObjects { asset, _, _ in
@@ -61,7 +61,7 @@ final class RespaldoFotos: ObservableObject {
             self.respaldadas = 0
             self.ultimoError = nil
         }
-        let recursos = PHAsset.fetchAssets(with: .any, options: nil)
+        let recursos = PHAsset.fetchAssets(with: nil)
         var pendientes: [PHAsset] = []
         let respaldados = identificadoresRespaldados
         recursos.enumerateObjects { asset, _, _ in

@@ -223,6 +223,16 @@ Verificado en esta máquina Linux (sin Mac y sin iPhone real):
   válido como `AppIcon`, pero conviene reemplazarlo por un icono
   diseñado antes de publicar.
 
+**Corrección del 06/12/2026 (tras el primer fallo en Actions):** la
+compilación falló con 4 errores: `DescubrimientoPC` no estaba en el
+ámbito porque el `project.pbxproj` traía el identificador de
+`BonjourDiscovery.swift` recortado en la fase Sources (le faltaban tres
+ceros), así que el archivo no se compilaba; y `PHAsset.fetchAssets`
+usaba `.any`, que no existe en `PHAssetMediaType`, corregido a
+`fetchAssets(with: nil)`. Ambos arreglos están aplicados y el proyecto
+se volvió a verificar (44 identificadores definidos y referenciados,
+ninguno sin definir).
+
 **Pendiente de verificar en el runner de macOS**: la compilación real
 con Xcode 16.2 (el workflow la hace al subir el código), la
 instalación del `.ipa` con AltStore y el uso real en el iPhone con el
