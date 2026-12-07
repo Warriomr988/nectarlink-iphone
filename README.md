@@ -89,8 +89,13 @@ herramienta de verificación local.)
 El workflow `.github/workflows/ios.yml` corre solo al subir código a
 `main` (o a mano desde la pestaña Actions):
 
-1. Usa un runner `macos-15` y elige **Xcode 16.2** (fijado en el
-   workflow).
+1. Usa un runner `macos-15` y elige **Xcode 16.4** (fijado en el
+   workflow; se subió de 16.2 a 16.4 el 06/12/2026 porque la 16.2 dejó
+   de coincidir con los runtimes del simulador del runner y el
+   compilador del catálogo de recursos fallaba con «No simulator
+   runtime version ... available to use with iphonesimulator SDK
+   version», que no era un error del código) y descarga la plataforma
+   iOS antes de archivar (`sudo xcodebuild -downloadPlatform iOS`).
 2. Compila y archiva el proyecto **sin firmar**
    (`CODE_SIGNING_ALLOWED=NO`), porque no hay certificado.
 3. Empaqueta el `.app` en un **`NectarLinkIOS.ipa` sin firmar**.
@@ -190,7 +195,7 @@ servidor**: el programa del PC sigue funcionando tal cual está.
   límite es de 3 apps instaladas así.
 - **Actions falla al compilar**: abre la corrida en la pestaña Actions
   y mira el paso que falló; lo más habitual es que el runner ya no
-  tenga Xcode 16.2 (el workflow cae al Xcode por defecto si no lo
+  tenga Xcode 16.4 (el workflow cae al Xcode por defecto si no lo
   encuentra, y lo muestra en el log).
 
 ---
@@ -234,7 +239,7 @@ se volvió a verificar (44 identificadores definidos y referenciados,
 ninguno sin definir).
 
 **Pendiente de verificar en el runner de macOS**: la compilación real
-con Xcode 16.2 (el workflow la hace al subir el código), la
+con Xcode 16.4 (el workflow la hace al subir el código), la
 instalación del `.ipa` con AltStore y el uso real en el iPhone con el
 PC (descubrimiento mDNS de punta a punta, descarga, subida y respaldo
 de fotos).

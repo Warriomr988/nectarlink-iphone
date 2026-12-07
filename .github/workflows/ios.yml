@@ -15,15 +15,24 @@ jobs:
       - name: Descargar el código
         uses: actions/checkout@v4
 
-      - name: Elegir Xcode 16.2
+      - name: Elegir Xcode 16.4
         run: |
           ls /Applications | grep -i xcode || true
-          if [ -d /Applications/Xcode_16.2.app ]; then
-            sudo xcode-select -s /Applications/Xcode_16.2.app
+          if [ -d /Applications/Xcode_16.4.app ]; then
+            sudo xcode-select -s /Applications/Xcode_16.4.app
           else
             sudo xcode-select -s /Applications/Xcode.app
           fi
           xcodebuild -version
+
+      # El compilador del catálogo de recursos (actool) valida el runtime
+      # del simulador aunque se archive para el dispositivo físico. Si la
+      # versión fijada de Xcode ya no coincide con los runtimes del runner,
+      # la compilación falla con "No simulator runtime version ... available
+      # to use with iphonesimulator SDK version". Descargar la plataforma
+      # iOS instala el soporte que falta; si ya está, no hace nada.
+      - name: Instalar la plataforma iOS
+        run: sudo xcodebuild -downloadPlatform iOS
 
       - name: Ver el proyecto y el esquema
         run: |
