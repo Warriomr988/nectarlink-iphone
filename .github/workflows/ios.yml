@@ -1,0 +1,56 @@
+# Compila la app iOS en un runner de macOS (Xcode) y produce un .ipa
+# SIN FIRMAR, listo para instalar con AltStore. No se necesita un Mac
+# propio ni una cuenta de desarrollador de pago para compilar.
+name: Compilar app iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Elegir Xcode 16.2
+        run: |
+          ls /Applications | grep -i xcode || true
+          if [ -d /Applications/Xcode_16.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_16.2.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+
+      - name: Ver el proyecto y el esquema
+        run: |
+          xcodebuild -project NectarLinkIOS.xcodeproj -list
+
+      - name: Compilar y archivar (sin firmar)
+        run: |
+          xcodebuild -project NectarLinkIOS.xcodeproj \
+            -scheme NectarLinkIOS \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/NectarLinkIOS.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Empaquetar el .ipa sin firmar
+        run: |
+          mkdir -p Payload
+          cp -r build/NectarLinkIOS.xcarchive/Products/Applications/NectarLinkIOS.app Payload/
+          zip -r NectarLinkIOS.ipa Payload
+          ls -lh NectarLinkIOS.ipa
+
+      - name: Subir el .ipa como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: NectarLinkIOS-ipa
+          path: NectarLinkIOS.ipa
+          if-no-files-found: error
